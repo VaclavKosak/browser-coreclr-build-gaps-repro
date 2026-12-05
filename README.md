@@ -4,9 +4,9 @@ Small standalone apps that show two gaps in the browser-wasm build targets for C
 
 | Folder | Shows | Issue |
 |---|---|---|
-| [`jslib/`](jslib/) | An emscripten JS library that a package contributes the way the Mono link expects (`<Content Kind="js-library" />`, or a target hooked on `_BrowserWasmWriteRspForLinking`) never reaches the CoreCLR link: `undefined symbol: js_answer`. No third-party package. | `<ISSUE-JS-LIBRARY>` |
-| [`skia/`](skia/) | The same gap with a real package: SkiaSharp 4.157.0 fails to link on CoreCLR with `undefined symbol: emwgpuDelete`. | `<ISSUE-JS-LIBRARY>` |
-| [`ignored-props/`](ignored-props/) | `WasmEnableThreads=true` and `RunAOTCompilation=true` build without any message on CoreCLR, and neither has the effect it has on Mono. | `<ISSUE-IGNORED-PROPS>` |
+| [`jslib/`](jslib/) | An emscripten JS library that a package contributes the way the Mono link expects (`<Content Kind="js-library" />`, or a target hooked on `_BrowserWasmWriteRspForLinking`) never reaches the CoreCLR link: `undefined symbol: js_answer`. No third-party package. | `https://github.com/dotnet/runtime/issues/138764` |
+| [`skia/`](skia/) | The same gap with a real package: SkiaSharp 4.157.0 fails to link on CoreCLR with `undefined symbol: emwgpuDelete`. | `https://github.com/dotnet/runtime/issues/138764` |
+| [`ignored-props/`](ignored-props/) | `WasmEnableThreads=true` and `RunAOTCompilation=true` build without any message on CoreCLR, and neither has the effect it has on Mono. | `https://github.com/dotnet/runtime/issues/138765` |
 
 ## Requirements
 
