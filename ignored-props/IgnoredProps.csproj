@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- Empty browser app. Publish it with -p:WasmEnableThreads=true or -p:RunAOTCompilation=true and
+       compare with a plain publish. -p:Tfm=net11.0 (with the .NET 11 SDK) gives the Mono behavior. -->
+  <PropertyGroup>
+    <TargetFramework>$(Tfm)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+</Project>

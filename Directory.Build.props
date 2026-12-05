@@ -1,0 +1,18 @@
+<Project>
+  <!-- Every combination of the repro switches gets its own bin/ and obj/ folder, so the commands
+       in README.md can run in any order without deleting bin/obj (switching between Mono and
+       CoreCLR in one obj/ folder mixes stale files). -->
+  <PropertyGroup>
+    <Tfm Condition="'$(Tfm)' == ''">net12.0</Tfm>
+    <_ReproVariant>$(Tfm)</_ReproVariant>
+    <_ReproVariant Condition="'$(UseMonoRuntime)' != ''">$(_ReproVariant)-mono_$(UseMonoRuntime)</_ReproVariant>
+    <_ReproVariant Condition="'$(FakePkgMode)' != ''">$(_ReproVariant)-$(FakePkgMode)</_ReproVariant>
+    <_ReproVariant Condition="'$(UseWorkaround)' != ''">$(_ReproVariant)-wa_$(UseWorkaround)</_ReproVariant>
+    <_ReproVariant Condition="'$(WasmEnableThreads)' != ''">$(_ReproVariant)-mt_$(WasmEnableThreads)</_ReproVariant>
+    <_ReproVariant Condition="'$(RunAOTCompilation)' != ''">$(_ReproVariant)-aot_$(RunAOTCompilation)</_ReproVariant>
+    <BaseIntermediateOutputPath>obj/$(_ReproVariant)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin/$(_ReproVariant)/</BaseOutputPath>
+    <!-- Keep the other variants and the publish folders out of the default Compile/Content globs. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**;out/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

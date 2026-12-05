@@ -1,0 +1,28 @@
+<Project>
+  <!-- Stands in for a NuGet package's buildTransitive targets. It contributes a native source file
+       and an emscripten JS library (answer.lib.js, which implements js_answer) to the browser-wasm
+       native link. $(FakePkgMode) selects how the JS library is contributed:
+         hook    - a target hooked on the Mono link target _BrowserWasmWriteRspForLinking adds a
+                   <Content Kind="js-library" /> item (what SkiaSharp.NativeAssets.WebAssembly does)
+         content - a static <Content Kind="js-library" /> item (the Mono link passes every .js Content
+                   item that has a Kind metadata to emcc, using the Kind as the option name)
+         extra   - <WasmExtraJSFile Kind="js-library" /> (the only item the CoreCLR link reads) -->
+  <ItemGroup>
+    <NativeFileReference Include="$(MSBuildThisFileDirectory)../../native/answer.c" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(FakePkgMode)' == 'content'">
+    <Content Include="$(MSBuildThisFileDirectory)answer.lib.js" Kind="js-library" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(FakePkgMode)' == 'extra'">
+    <WasmExtraJSFile Include="$(MSBuildThisFileDirectory)answer.lib.js" Kind="js-library" />
+  </ItemGroup>
+
+  <Target Name="_FakePkgAddJsLibrary" BeforeTargets="_BrowserWasmWriteRspForLinking" Condition="'$(FakePkgMode)' == 'hook'">
+    <Message Importance="High" Text="FakePkg: _FakePkgAddJsLibrary ran (hooked on _BrowserWasmWriteRspForLinking)" />
+    <ItemGroup>
+      <Content Include="$(MSBuildThisFileDirectory)answer.lib.js" Kind="js-library" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+    </ItemGroup>
+  </Target>
+</Project>

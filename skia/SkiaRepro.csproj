@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- -p:Tfm=net12.0 (default, CoreCLR) | net11.0 (Mono; CoreCLR with -p:UseMonoRuntime=false)
+       -p:UseWorkaround=true passes SkiaSharp's emdawnwebgpu JS libraries as WasmExtraJSFile items. -->
+  <PropertyGroup>
+    <TargetFramework>$(Tfm)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <SkiaSharpVersion>4.157.0</SkiaSharpVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="$(SkiaSharpVersion)" />
+  </ItemGroup>
+
+  <!-- Workaround for CoreCLR: the four files that SkiaSharp's buildTransitive/SkiaSharp.targets adds as
+       <Content Kind="js-library" />, in the same order. The order matters: with library_webgpu.js first
+       (what a library_webgpu*.js glob gives) emscripten fails with
+       "ReferenceError: __HAVE_EMDAWNWEBGPU_STRUCT_INFO is not defined". -->
+  <PropertyGroup>
+    <_SkiaWebGpuSrc>$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))skiasharp.nativeassets.webassembly/$(SkiaSharpVersion)/buildTransitive/netstandard1.0/emdawnwebgpu_pkg/webgpu/src/</_SkiaWebGpuSrc>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseWorkaround)' == 'true'">
+    <WasmExtraJSFile Include="$(_SkiaWebGpuSrc)library_webgpu_enum_tables.js" Kind="js-library" />
+    <WasmExtraJSFile Include="$(_SkiaWebGpuSrc)library_webgpu_generated_struct_info.js" Kind="js-library" />
+    <WasmExtraJSFile Include="$(_SkiaWebGpuSrc)library_webgpu_generated_sig_info.js" Kind="js-library" />
+    <WasmExtraJSFile Include="$(_SkiaWebGpuSrc)library_webgpu.js" Kind="js-library" />
+  </ItemGroup>
+</Project>

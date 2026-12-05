@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- -p:Tfm=net12.0 (default, CoreCLR) | net11.0 (Mono; CoreCLR with -p:UseMonoRuntime=false)
+       -p:FakePkgMode=hook (default) | content | extra   (see fakepkg/buildTransitive/FakePkg.targets) -->
+  <PropertyGroup>
+    <TargetFramework>$(Tfm)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <FakePkgMode Condition="'$(FakePkgMode)' == ''">hook</FakePkgMode>
+  </PropertyGroup>
+  <!-- NuGet imports a package's buildTransitive targets the same way. -->
+  <Import Project="fakepkg/buildTransitive/FakePkg.targets" />
+</Project>
